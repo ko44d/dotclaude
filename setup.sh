@@ -8,12 +8,8 @@ link() {
 
   mkdir -p "$(dirname "$dest")"
 
-  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+  if [ -L "$dest" ]; then
     echo "already linked: $dest"
-  elif [ -L "$dest" ]; then
-    # dotfiles から移した環境では、古いリンクが別のリポジトリを指したまま残るため張り直す
-    echo "relinking: $dest ($(readlink "$dest") -> $src)"
-    ln -sfn "$src" "$dest"
   elif [ -e "$dest" ]; then
     echo "backing up: $dest -> $dest.bak"
     mv "$dest" "$dest.bak"
